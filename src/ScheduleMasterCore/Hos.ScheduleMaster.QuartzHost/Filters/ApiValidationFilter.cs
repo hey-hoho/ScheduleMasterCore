@@ -24,10 +24,10 @@ namespace Hos.ScheduleMaster.QuartzHost.Filters
                 return;
             }
             var secret = context.HttpContext.Request.Headers["sm_secret"].FirstOrDefault();
-            //LogHelper.Info($"w:{Common.QuartzManager.AccessSecret} m:{secret}");
-            if (string.Compare(Common.QuartzManager.AccessSecret, secret, StringComparison.CurrentCultureIgnoreCase) != 0)
+            LogHelper.Info($"w:{Common.QuartzManager.AccessSecret} m:{secret}");
+            if (!string.Equals(Common.QuartzManager.AccessSecret, secret, StringComparison.Ordinal))
             {
-                context.Result = new UnauthorizedObjectResult($"w:{Common.QuartzManager.AccessSecret} m:{secret}");
+                context.Result = new UnauthorizedObjectResult();
             }
         }
     }
