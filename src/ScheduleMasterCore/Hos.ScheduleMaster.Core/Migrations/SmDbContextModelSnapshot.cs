@@ -5,6 +5,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
+#nullable disable
+
 namespace Hos.ScheduleMaster.Core.Migrations
 {
     [DbContext(typeof(SmDbContext))]
@@ -14,91 +16,97 @@ namespace Hos.ScheduleMaster.Core.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "3.0.0")
+                .HasAnnotation("ProductVersion", "7.0.14")
                 .HasAnnotation("Relational:MaxIdentifierLength", 64);
 
             modelBuilder.Entity("Hos.ScheduleMaster.Core.Models.ScheduleDelayedEntity", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnName("id")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .HasColumnName("id");
 
                     b.Property<string>("ContentKey")
                         .IsRequired()
-                        .HasColumnName("contentkey")
-                        .HasColumnType("varchar(100) CHARACTER SET utf8mb4")
-                        .HasMaxLength(100);
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("contentkey");
 
                     b.Property<DateTime>("CreateTime")
-                        .HasColumnName("createtime")
-                        .HasColumnType("datetime(6)");
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("createtime");
 
                     b.Property<string>("CreateUserName")
-                        .HasColumnName("createusername")
-                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
-                        .HasMaxLength(50);
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)")
+                        .HasColumnName("createusername");
 
                     b.Property<DateTime>("DelayAbsoluteTime")
-                        .HasColumnName("delayabsolutetime")
-                        .HasColumnType("datetime(6)");
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("delayabsolutetime");
 
                     b.Property<int>("DelayTimeSpan")
-                        .HasColumnName("delaytimespan")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("delaytimespan");
 
                     b.Property<DateTime?>("ExecuteTime")
-                        .HasColumnName("executetime")
-                        .HasColumnType("datetime(6)");
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("executetime");
 
                     b.Property<int>("FailedRetrys")
-                        .HasColumnName("failedretrys")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("failedretrys");
 
                     b.Property<DateTime?>("FinishTime")
-                        .HasColumnName("finishtime")
-                        .HasColumnType("datetime(6)");
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("finishtime");
 
                     b.Property<string>("NotifyBody")
                         .IsRequired()
-                        .HasColumnName("notifybody")
-                        .HasColumnType("varchar(1000) CHARACTER SET utf8mb4")
-                        .HasMaxLength(1000);
+                        .HasMaxLength(1000)
+                        .HasColumnType("varchar(1000)")
+                        .HasColumnName("notifybody");
 
                     b.Property<string>("NotifyDataType")
                         .IsRequired()
-                        .HasColumnName("notifydatatype")
-                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
-                        .HasMaxLength(50);
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)")
+                        .HasColumnName("notifydatatype");
 
                     b.Property<string>("NotifyUrl")
                         .IsRequired()
-                        .HasColumnName("notifyurl")
-                        .HasColumnType("varchar(255) CHARACTER SET utf8mb4")
-                        .HasMaxLength(255);
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)")
+                        .HasColumnName("notifyurl");
 
                     b.Property<string>("Remark")
-                        .HasColumnName("remark")
-                        .HasColumnType("varchar(255) CHARACTER SET utf8mb4")
-                        .HasMaxLength(255);
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)")
+                        .HasColumnName("remark");
 
                     b.Property<string>("SourceApp")
                         .IsRequired()
-                        .HasColumnName("sourceapp")
-                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
-                        .HasMaxLength(50);
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)")
+                        .HasColumnName("sourceapp");
 
                     b.Property<int>("Status")
-                        .HasColumnName("status")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("status");
 
                     b.Property<string>("Topic")
                         .IsRequired()
-                        .HasColumnName("topic")
-                        .HasColumnType("varchar(100) CHARACTER SET utf8mb4")
-                        .HasMaxLength(100);
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("topic");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ContentKey")
+                        .HasDatabaseName("scheduledelayeds_contentkey_index");
+
+                    b.HasIndex("CreateTime")
+                        .HasDatabaseName("scheduledelayeds_createtime_index");
 
                     b.ToTable("scheduledelayeds");
                 });
@@ -107,83 +115,83 @@ namespace Hos.ScheduleMaster.Core.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnName("id")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .HasColumnName("id");
 
                     b.Property<string>("AssemblyName")
-                        .HasColumnName("assemblyname")
-                        .HasColumnType("varchar(200) CHARACTER SET utf8mb4")
-                        .HasMaxLength(200);
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)")
+                        .HasColumnName("assemblyname");
 
                     b.Property<string>("ClassName")
-                        .HasColumnName("classname")
-                        .HasColumnType("varchar(200) CHARACTER SET utf8mb4")
-                        .HasMaxLength(200);
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)")
+                        .HasColumnName("classname");
 
                     b.Property<DateTime>("CreateTime")
-                        .HasColumnName("createtime")
-                        .HasColumnType("datetime(6)");
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("createtime");
 
                     b.Property<int>("CreateUserId")
-                        .HasColumnName("createuserid")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("createuserid");
 
                     b.Property<string>("CreateUserName")
-                        .HasColumnName("createusername")
-                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
-                        .HasMaxLength(50);
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)")
+                        .HasColumnName("createusername");
 
                     b.Property<string>("CronExpression")
-                        .HasColumnName("cronexpression")
-                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
-                        .HasMaxLength(50);
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)")
+                        .HasColumnName("cronexpression");
 
                     b.Property<string>("CustomParamsJson")
-                        .HasColumnName("customparamsjson")
-                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+                        .HasColumnType("longtext")
+                        .HasColumnName("customparamsjson");
 
                     b.Property<DateTime?>("EndDate")
-                        .HasColumnName("enddate")
-                        .HasColumnType("datetime(6)");
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("enddate");
 
                     b.Property<DateTime?>("LastRunTime")
-                        .HasColumnName("lastruntime")
-                        .HasColumnType("datetime(6)");
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("lastruntime");
 
                     b.Property<int>("MetaType")
-                        .HasColumnName("metatype")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("metatype");
 
                     b.Property<DateTime?>("NextRunTime")
-                        .HasColumnName("nextruntime")
-                        .HasColumnType("datetime(6)");
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("nextruntime");
 
                     b.Property<string>("Remark")
-                        .HasColumnName("remark")
-                        .HasColumnType("varchar(500) CHARACTER SET utf8mb4")
-                        .HasMaxLength(500);
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)")
+                        .HasColumnName("remark");
 
                     b.Property<bool>("RunLoop")
-                        .HasColumnName("runloop")
-                        .HasColumnType("tinyint(1)");
+                        .HasColumnType("tinyint(1)")
+                        .HasColumnName("runloop");
 
                     b.Property<DateTime?>("StartDate")
-                        .HasColumnName("startdate")
-                        .HasColumnType("datetime(6)");
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("startdate");
 
                     b.Property<int>("Status")
-                        .HasColumnName("status")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("status");
 
                     b.Property<string>("Title")
                         .IsRequired()
-                        .HasColumnName("title")
-                        .HasColumnType("varchar(100) CHARACTER SET utf8mb4")
-                        .HasMaxLength(100);
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("title");
 
                     b.Property<int>("TotalRunCount")
-                        .HasColumnName("totalruncount")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("totalruncount");
 
                     b.HasKey("Id");
 
@@ -194,17 +202,17 @@ namespace Hos.ScheduleMaster.Core.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnName("id")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("id");
 
                     b.Property<Guid>("ScheduleId")
-                        .HasColumnName("scheduleid")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .HasColumnName("scheduleid");
 
                     b.Property<string>("WorkerName")
-                        .HasColumnName("workername")
-                        .HasColumnType("varchar(100) CHARACTER SET utf8mb4")
-                        .HasMaxLength(100);
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("workername");
 
                     b.HasKey("Id");
 
@@ -215,34 +223,34 @@ namespace Hos.ScheduleMaster.Core.Migrations
                 {
                     b.Property<Guid>("ScheduleId")
                         .ValueGeneratedOnAdd()
-                        .HasColumnName("scheduleid")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .HasColumnName("scheduleid");
 
                     b.Property<string>("Body")
-                        .HasColumnName("body")
-                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+                        .HasColumnType("longtext")
+                        .HasColumnName("body");
 
                     b.Property<string>("ContentType")
                         .IsRequired()
-                        .HasColumnName("contenttype")
-                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
-                        .HasMaxLength(50);
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)")
+                        .HasColumnName("contenttype");
 
                     b.Property<string>("Headers")
-                        .HasColumnName("headers")
-                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+                        .HasColumnType("longtext")
+                        .HasColumnName("headers");
 
                     b.Property<string>("Method")
                         .IsRequired()
-                        .HasColumnName("method")
-                        .HasColumnType("varchar(10) CHARACTER SET utf8mb4")
-                        .HasMaxLength(10);
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)")
+                        .HasColumnName("method");
 
                     b.Property<string>("RequestUrl")
                         .IsRequired()
-                        .HasColumnName("requesturl")
-                        .HasColumnType("varchar(500) CHARACTER SET utf8mb4")
-                        .HasMaxLength(500);
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)")
+                        .HasColumnName("requesturl");
 
                     b.HasKey("ScheduleId");
 
@@ -253,16 +261,16 @@ namespace Hos.ScheduleMaster.Core.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnName("id")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("id");
 
                     b.Property<Guid>("ScheduleId")
-                        .HasColumnName("scheduleid")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .HasColumnName("scheduleid");
 
                     b.Property<int>("UserId")
-                        .HasColumnName("userid")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("userid");
 
                     b.HasKey("Id");
 
@@ -273,21 +281,21 @@ namespace Hos.ScheduleMaster.Core.Migrations
                 {
                     b.Property<Guid>("ScheduleId")
                         .ValueGeneratedOnAdd()
-                        .HasColumnName("scheduleid")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .HasColumnName("scheduleid");
 
                     b.Property<string>("LockedNode")
-                        .HasColumnName("lockednode")
-                        .HasColumnType("varchar(100) CHARACTER SET utf8mb4")
-                        .HasMaxLength(100);
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("lockednode");
 
                     b.Property<DateTime?>("LockedTime")
-                        .HasColumnName("lockedtime")
-                        .HasColumnType("datetime(6)");
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("lockedtime");
 
                     b.Property<int>("Status")
-                        .HasColumnName("status")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("status");
 
                     b.HasKey("ScheduleId");
 
@@ -298,16 +306,16 @@ namespace Hos.ScheduleMaster.Core.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnName("id")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("id");
 
                     b.Property<Guid>("ChildId")
-                        .HasColumnName("childid")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .HasColumnName("childid");
 
                     b.Property<Guid>("ScheduleId")
-                        .HasColumnName("scheduleid")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .HasColumnName("scheduleid");
 
                     b.HasKey("Id");
 
@@ -318,35 +326,44 @@ namespace Hos.ScheduleMaster.Core.Migrations
                 {
                     b.Property<Guid>("TraceId")
                         .ValueGeneratedOnAdd()
-                        .HasColumnName("traceid")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .HasColumnName("traceid");
 
                     b.Property<double>("ElapsedTime")
-                        .HasColumnName("elapsedtime")
-                        .HasColumnType("double");
+                        .HasColumnType("double")
+                        .HasColumnName("elapsedtime");
 
                     b.Property<DateTime>("EndTime")
-                        .HasColumnName("endtime")
-                        .HasColumnType("datetime(6)");
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("endtime");
 
                     b.Property<string>("Node")
-                        .HasColumnName("node")
-                        .HasColumnType("varchar(100) CHARACTER SET utf8mb4")
-                        .HasMaxLength(100);
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("node");
 
                     b.Property<int>("Result")
-                        .HasColumnName("result")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("result");
 
                     b.Property<Guid>("ScheduleId")
-                        .HasColumnName("scheduleid")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .HasColumnName("scheduleid");
 
                     b.Property<DateTime>("StartTime")
-                        .HasColumnName("starttime")
-                        .HasColumnType("datetime(6)");
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("starttime");
 
                     b.HasKey("TraceId");
+
+                    b.HasIndex("Result")
+                        .HasDatabaseName("scheduletraces_result_index");
+
+                    b.HasIndex("ScheduleId")
+                        .HasDatabaseName("scheduletraces_scheduleid_index");
+
+                    b.HasIndex("StartTime")
+                        .HasDatabaseName("scheduletraces_starttime_index");
 
                     b.ToTable("scheduletraces");
                 });
@@ -354,49 +371,53 @@ namespace Hos.ScheduleMaster.Core.Migrations
             modelBuilder.Entity("Hos.ScheduleMaster.Core.Models.ServerNodeEntity", b =>
                 {
                     b.Property<string>("NodeName")
-                        .HasColumnName("nodename")
-                        .HasColumnType("varchar(100) CHARACTER SET utf8mb4")
-                        .HasMaxLength(100);
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("nodename");
 
                     b.Property<string>("AccessProtocol")
                         .IsRequired()
-                        .HasColumnName("accessprotocol")
-                        .HasColumnType("varchar(20) CHARACTER SET utf8mb4")
-                        .HasMaxLength(20);
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)")
+                        .HasColumnName("accessprotocol");
 
                     b.Property<string>("AccessSecret")
-                        .HasColumnName("accesssecret")
-                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
-                        .HasMaxLength(50);
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)")
+                        .HasColumnName("accesssecret");
 
                     b.Property<string>("Host")
                         .IsRequired()
-                        .HasColumnName("host")
-                        .HasColumnType("varchar(100) CHARACTER SET utf8mb4")
-                        .HasMaxLength(100);
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("host");
 
                     b.Property<DateTime?>("LastUpdateTime")
-                        .HasColumnName("lastupdatetime")
-                        .HasColumnType("datetime(6)");
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("lastupdatetime");
 
                     b.Property<string>("MachineName")
-                        .HasColumnName("machinename")
-                        .HasColumnType("varchar(100) CHARACTER SET utf8mb4")
-                        .HasMaxLength(100);
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("machinename");
+
+                    b.Property<int>("MaxConcurrency")
+                        .HasColumnType("int")
+                        .HasColumnName("maxconcurrency");
 
                     b.Property<string>("NodeType")
                         .IsRequired()
-                        .HasColumnName("nodetype")
-                        .HasColumnType("varchar(20) CHARACTER SET utf8mb4")
-                        .HasMaxLength(20);
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)")
+                        .HasColumnName("nodetype");
 
                     b.Property<int>("Priority")
-                        .HasColumnName("priority")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("priority");
 
                     b.Property<int>("Status")
-                        .HasColumnName("status")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("status");
 
                     b.HasKey("NodeName");
 
@@ -406,52 +427,52 @@ namespace Hos.ScheduleMaster.Core.Migrations
             modelBuilder.Entity("Hos.ScheduleMaster.Core.Models.SystemConfigEntity", b =>
                 {
                     b.Property<string>("Key")
-                        .HasColumnName("key")
-                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
-                        .HasMaxLength(50);
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)")
+                        .HasColumnName("key");
 
                     b.Property<DateTime>("CreateTime")
-                        .HasColumnName("createtime")
-                        .HasColumnType("datetime(6)");
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("createtime");
 
                     b.Property<string>("Group")
                         .IsRequired()
-                        .HasColumnName("group")
-                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
-                        .HasMaxLength(50);
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)")
+                        .HasColumnName("group");
 
                     b.Property<bool>("IsReuired")
-                        .HasColumnName("isreuired")
-                        .HasColumnType("tinyint(1)");
+                        .HasColumnType("tinyint(1)")
+                        .HasColumnName("isreuired");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnName("name")
-                        .HasColumnType("varchar(100) CHARACTER SET utf8mb4")
-                        .HasMaxLength(100);
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("name");
 
                     b.Property<string>("Remark")
-                        .HasColumnName("remark")
-                        .HasColumnType("varchar(500) CHARACTER SET utf8mb4")
-                        .HasMaxLength(500);
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)")
+                        .HasColumnName("remark");
 
                     b.Property<int>("Sort")
-                        .HasColumnName("sort")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("sort");
 
                     b.Property<DateTime?>("UpdateTime")
-                        .HasColumnName("updatetime")
-                        .HasColumnType("datetime(6)");
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("updatetime");
 
                     b.Property<string>("UpdateUserName")
-                        .HasColumnName("updateusername")
-                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
-                        .HasMaxLength(50);
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)")
+                        .HasColumnName("updateusername");
 
                     b.Property<string>("Value")
-                        .HasColumnName("value")
-                        .HasColumnType("varchar(1000) CHARACTER SET utf8mb4")
-                        .HasMaxLength(1000);
+                        .HasMaxLength(1000)
+                        .HasColumnType("varchar(1000)")
+                        .HasColumnName("value");
 
                     b.HasKey("Key");
 
@@ -461,7 +482,7 @@ namespace Hos.ScheduleMaster.Core.Migrations
                         new
                         {
                             Key = "Email_SmtpServer",
-                            CreateTime = new DateTime(2020, 6, 22, 11, 50, 44, 616, DateTimeKind.Local).AddTicks(3140),
+                            CreateTime = new DateTime(2024, 1, 8, 9, 11, 44, 452, DateTimeKind.Local).AddTicks(6406),
                             Group = "邮件配置",
                             IsReuired = true,
                             Name = "邮件服务器",
@@ -472,7 +493,7 @@ namespace Hos.ScheduleMaster.Core.Migrations
                         new
                         {
                             Key = "Email_SmtpPort",
-                            CreateTime = new DateTime(2020, 6, 22, 11, 50, 44, 616, DateTimeKind.Local).AddTicks(7556),
+                            CreateTime = new DateTime(2024, 1, 8, 9, 11, 44, 452, DateTimeKind.Local).AddTicks(6411),
                             Group = "邮件配置",
                             IsReuired = true,
                             Name = "邮件服务器端口",
@@ -483,7 +504,7 @@ namespace Hos.ScheduleMaster.Core.Migrations
                         new
                         {
                             Key = "Email_FromAccount",
-                            CreateTime = new DateTime(2020, 6, 22, 11, 50, 44, 616, DateTimeKind.Local).AddTicks(7631),
+                            CreateTime = new DateTime(2024, 1, 8, 9, 11, 44, 452, DateTimeKind.Local).AddTicks(6412),
                             Group = "邮件配置",
                             IsReuired = true,
                             Name = "发件人账号",
@@ -494,7 +515,7 @@ namespace Hos.ScheduleMaster.Core.Migrations
                         new
                         {
                             Key = "Email_FromAccountPwd",
-                            CreateTime = new DateTime(2020, 6, 22, 11, 50, 44, 616, DateTimeKind.Local).AddTicks(7634),
+                            CreateTime = new DateTime(2024, 1, 8, 9, 11, 44, 452, DateTimeKind.Local).AddTicks(6413),
                             Group = "邮件配置",
                             IsReuired = true,
                             Name = "发件人账号密码",
@@ -505,7 +526,7 @@ namespace Hos.ScheduleMaster.Core.Migrations
                         new
                         {
                             Key = "Assembly_ImagePullPolicy",
-                            CreateTime = new DateTime(2020, 6, 22, 11, 50, 44, 616, DateTimeKind.Local).AddTicks(7637),
+                            CreateTime = new DateTime(2024, 1, 8, 9, 11, 44, 452, DateTimeKind.Local).AddTicks(6414),
                             Group = "程序集配置",
                             IsReuired = true,
                             Name = "文件包拉取策略",
@@ -516,7 +537,7 @@ namespace Hos.ScheduleMaster.Core.Migrations
                         new
                         {
                             Key = "Http_RequestTimeout",
-                            CreateTime = new DateTime(2020, 6, 22, 11, 50, 44, 616, DateTimeKind.Local).AddTicks(7638),
+                            CreateTime = new DateTime(2024, 1, 8, 9, 11, 44, 452, DateTimeKind.Local).AddTicks(6415),
                             Group = "HTTP配置",
                             IsReuired = true,
                             Name = "请求超时时间",
@@ -527,7 +548,7 @@ namespace Hos.ScheduleMaster.Core.Migrations
                         new
                         {
                             Key = "System_WorkerUnHealthTimes",
-                            CreateTime = new DateTime(2020, 6, 22, 11, 50, 44, 616, DateTimeKind.Local).AddTicks(7641),
+                            CreateTime = new DateTime(2024, 1, 8, 9, 11, 44, 452, DateTimeKind.Local).AddTicks(6416),
                             Group = "系统配置",
                             IsReuired = true,
                             Name = "Worker允许无响应次数",
@@ -538,7 +559,7 @@ namespace Hos.ScheduleMaster.Core.Migrations
                         new
                         {
                             Key = "DelayTask_DelayPattern",
-                            CreateTime = new DateTime(2020, 6, 22, 11, 50, 44, 616, DateTimeKind.Local).AddTicks(7643),
+                            CreateTime = new DateTime(2024, 1, 8, 9, 11, 44, 452, DateTimeKind.Local).AddTicks(6418),
                             Group = "延时任务配置",
                             IsReuired = true,
                             Name = "延迟模式",
@@ -549,7 +570,7 @@ namespace Hos.ScheduleMaster.Core.Migrations
                         new
                         {
                             Key = "DelayTask_RetryTimes",
-                            CreateTime = new DateTime(2020, 6, 22, 11, 50, 44, 616, DateTimeKind.Local).AddTicks(7644),
+                            CreateTime = new DateTime(2024, 1, 8, 9, 11, 44, 452, DateTimeKind.Local).AddTicks(6419),
                             Group = "延时任务配置",
                             IsReuired = true,
                             Name = "回调失败重试次数",
@@ -560,7 +581,7 @@ namespace Hos.ScheduleMaster.Core.Migrations
                         new
                         {
                             Key = "DelayTask_RetrySpans",
-                            CreateTime = new DateTime(2020, 6, 22, 11, 50, 44, 616, DateTimeKind.Local).AddTicks(7646),
+                            CreateTime = new DateTime(2024, 1, 8, 9, 11, 44, 452, DateTimeKind.Local).AddTicks(6420),
                             Group = "延时任务配置",
                             IsReuired = true,
                             Name = "回调失败重试间隔",
@@ -574,40 +595,46 @@ namespace Hos.ScheduleMaster.Core.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnName("id")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("id");
 
                     b.Property<int>("Category")
-                        .HasColumnName("category")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("category");
 
                     b.Property<DateTime>("CreateTime")
-                        .HasColumnName("createtime")
-                        .HasColumnType("datetime(6)");
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("createtime");
 
                     b.Property<string>("Message")
                         .IsRequired()
-                        .HasColumnName("message")
-                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+                        .HasColumnType("longtext")
+                        .HasColumnName("message");
 
                     b.Property<string>("Node")
-                        .HasColumnName("node")
-                        .HasColumnType("varchar(100) CHARACTER SET utf8mb4")
-                        .HasMaxLength(100);
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("node");
 
                     b.Property<Guid?>("ScheduleId")
-                        .HasColumnName("scheduleid")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .HasColumnName("scheduleid");
 
                     b.Property<string>("StackTrace")
-                        .HasColumnName("stacktrace")
-                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+                        .HasColumnType("longtext")
+                        .HasColumnName("stacktrace");
 
                     b.Property<Guid?>("TraceId")
-                        .HasColumnName("traceid")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .HasColumnName("traceid");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CreateTime")
+                        .HasDatabaseName("systemlogs_createtime_index");
+
+                    b.HasIndex("TraceId")
+                        .HasDatabaseName("systemlogs_traceid_index");
 
                     b.ToTable("systemlogs");
                 });
@@ -616,48 +643,48 @@ namespace Hos.ScheduleMaster.Core.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnName("id")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("id");
 
                     b.Property<DateTime>("CreateTime")
-                        .HasColumnName("createtime")
-                        .HasColumnType("datetime(6)");
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("createtime");
 
                     b.Property<string>("Email")
-                        .HasColumnName("email")
-                        .HasColumnType("varchar(500) CHARACTER SET utf8mb4")
-                        .HasMaxLength(500);
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)")
+                        .HasColumnName("email");
 
                     b.Property<DateTime?>("LastLoginTime")
-                        .HasColumnName("lastlogintime")
-                        .HasColumnType("datetime(6)");
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("lastlogintime");
 
                     b.Property<string>("Password")
                         .IsRequired()
-                        .HasColumnName("password")
-                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
-                        .HasMaxLength(50);
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)")
+                        .HasColumnName("password");
 
                     b.Property<string>("Phone")
-                        .HasColumnName("phone")
-                        .HasColumnType("varchar(15) CHARACTER SET utf8mb4")
-                        .HasMaxLength(15);
+                        .HasMaxLength(15)
+                        .HasColumnType("varchar(15)")
+                        .HasColumnName("phone");
 
                     b.Property<string>("RealName")
                         .IsRequired()
-                        .HasColumnName("realname")
-                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
-                        .HasMaxLength(50);
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)")
+                        .HasColumnName("realname");
 
                     b.Property<int>("Status")
-                        .HasColumnName("status")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("status");
 
                     b.Property<string>("UserName")
                         .IsRequired()
-                        .HasColumnName("username")
-                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
-                        .HasMaxLength(50);
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)")
+                        .HasColumnName("username");
 
                     b.HasKey("Id");
 
@@ -667,7 +694,7 @@ namespace Hos.ScheduleMaster.Core.Migrations
                         new
                         {
                             Id = 1,
-                            CreateTime = new DateTime(2020, 6, 22, 11, 50, 44, 608, DateTimeKind.Local).AddTicks(3312),
+                            CreateTime = new DateTime(2024, 1, 8, 9, 11, 44, 452, DateTimeKind.Local).AddTicks(5847),
                             Password = "96e79218965eb72c92a549dd5a330112",
                             RealName = "admin",
                             Status = 1,
@@ -678,28 +705,28 @@ namespace Hos.ScheduleMaster.Core.Migrations
             modelBuilder.Entity("Hos.ScheduleMaster.Core.Models.TraceStatisticsEntity", b =>
                 {
                     b.Property<int>("DateNum")
-                        .HasColumnName("datenum")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("datenum");
 
                     b.Property<long>("DateStamp")
-                        .HasColumnName("datestamp")
-                        .HasColumnType("bigint");
+                        .HasColumnType("bigint")
+                        .HasColumnName("datestamp");
 
                     b.Property<int>("Fail")
-                        .HasColumnName("fail")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("fail");
 
                     b.Property<DateTime>("LastUpdateTime")
-                        .HasColumnName("lastupdatetime")
-                        .HasColumnType("datetime(6)");
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("lastupdatetime");
 
                     b.Property<int>("Other")
-                        .HasColumnName("other")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("other");
 
                     b.Property<int>("Success")
-                        .HasColumnName("success")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("success");
 
                     b.HasKey("DateNum");
 
